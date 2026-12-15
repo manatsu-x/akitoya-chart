@@ -152,9 +152,7 @@ function renderPeople(){
  $('peopleList').innerHTML=arr.length?'':'<div class="muted">这个分类暂时没有派生。</div>';
  arr.forEach(p=>{
   const isBase=BASE_DERIVATIONS.some(b=>b.id===p.id),official=officialIds.has(p.id),el=document.createElement('div');el.className='person';
-  const actions=isBase?`<span class="muted">🔒 固定原皮</span>`:official?`<button class="btn mini danger" data-hide-official="${p.id}">从我的图鉴移除</button>`:`<button class="btn mini" data-edit="${p.id}">编辑</button><button class="btn mini danger" data-delete="${p.id}">删除</button>`;
-  el.innerHTML=`<div class="thumb">${p.image?`<img src="${esc(p.image)}" alt="">`:p.side==='a'?'🥞':'☕'}</div><div class="person-name">${esc(p.name)}<small>${p.side==='a'?'彰人':'冬弥'} · ${isBase?'固定原皮':official?'官方派生':'我的派生'}</small></div>${actions}`;
-  $('peopleList').appendChild(el);
+const actions=isBase?'':official?`<button class="btn mini danger" data-hide-official="${p.id}">从我的图鉴移除</button>`:`<button class="btn mini" data-edit="${p.id}">编辑</button><button class="btn mini danger" data-delete="${p.id}">删除</button>`;el.innerHTML=`<div class="thumb">${p.image?`<img src="${esc(p.image)}" alt="">`:p.side==='a'?'🥞':'☕'}</div><div class="person-name">${esc(p.name)}<small>${p.side==='a'?'彰人':'冬弥'} · ${isBase?'':official?'官方派生':'我的派生'}</small></div>${actions}`;  $('peopleList').appendChild(el);
  });
  $('peopleList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openPerson(b.dataset.edit));
  $('peopleList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>removePerson(b.dataset.delete));
