@@ -324,7 +324,7 @@ $('exportPng').onclick=()=>{
  const rootSvg=document.createElementNS(ns,'svg');rootSvg.setAttribute('xmlns',ns);rootSvg.setAttribute('xmlns:xlink',xlink);rootSvg.setAttribute('width','1200');rootSvg.setAttribute('height','1400');rootSvg.setAttribute('viewBox','0 0 600 700');
  const bg=document.createElementNS(ns,'rect');bg.setAttribute('width','600');bg.setAttribute('height','700');bg.setAttribute('fill','#fffaf7');rootSvg.appendChild(bg);
  const addText=(parent,txt,x,y,size,weight='normal',anchor='middle',fill='#594b48',family='system-ui,-apple-system,sans-serif')=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',anchor);t.setAttribute('font-size',size);t.setAttribute('font-weight',weight);t.setAttribute('font-family',family);t.setAttribute('fill',fill);t.textContent=txt;parent.appendChild(t);return t};
- addText(rootSvg,'彰冬CP连线图',300,34,24,'700','middle','#3d3430');
+ addText(rootSvg,'彰冬派生CP连线图',300,34,24,'700','middle','#3d3430');
  const author=($('authorName').value||'').trim();if(author)addText(rootSvg,'填表人：'+author,570,62,12,'500','end','#8a7d76');
  const chartGroup=document.createElementNS(ns,'g');chartGroup.setAttribute('transform','translate(0 50)');rootSvg.appendChild(chartGroup);
  const svg=$('chart').querySelector('svg');
